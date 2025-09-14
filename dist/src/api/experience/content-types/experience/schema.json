@@ -1,0 +1,250 @@
+{
+    "kind": "collectionType",
+    "collectionName": "experiences",
+    "info": {
+        "singularName": "experience",
+        "pluralName": "experiences",
+        "displayName": "Experience"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "uid": {
+            "type": "string",
+            "unique": true,
+            "private": true
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "blocks",
+            "required": true
+        },
+        "additional_info": {
+            "type": "blocks"
+        },
+        "primary_category": {
+            "type": "enumeration",
+            "enum": [
+                "Culture",
+                "Adventure",
+                "Nature",
+                "Wellness",
+                "Food",
+                "Water",
+                "Shopping",
+                "History",
+                "Workshop"
+            ],
+            "required": true
+        },
+        "subcategory": {
+            "type": "enumeration",
+            "enum": [
+                "Culture",
+                "Adventure",
+                "Nature",
+                "Wellness",
+                "Food",
+                "Water",
+                "Shopping",
+                "History",
+                "Workshop"
+            ]
+        },
+        "location": {
+            "type": "string",
+            "required": true
+        },
+        "geo_coordinates": {
+            "type": "json"
+        },
+        "duration_value": {
+            "type": "integer",
+            "required": true,
+            "default": 1
+        },
+        "duration_unit": {
+            "type": "enumeration",
+            "enum": ["Hours", "Days"],
+            "required": true,
+            "default": "Hours"
+        },
+        "languages_available": {
+            "type": "json",
+            "default": ["English"],
+            "required": true
+        },
+        "mode": {
+            "type": "enumeration",
+            "enum": ["Shared", "Private"],
+            "required": true,
+            "default": "Shared"
+        },
+        "departure_days": {
+            "type": "json",
+            "default": ["Every day"],
+            "required": true
+        },
+        "start_times": {
+            "type": "json"
+        },
+        "end_time": {
+            "type": "json"
+        },
+        "group_size": {
+            "type": "integer",
+            "required": true,
+            "default": 1
+        },
+        "best_month": {
+            "type": "enumeration",
+            "enum": [
+                "May-October",
+                "April-September",
+                "May-September",
+                "Year-round"
+            ],
+            "required": true,
+            "default": "Year-round"
+        },
+        "price_per_person": {
+            "type": "biginteger",
+            "required": true
+        },
+        "meeting_point": {
+            "type": "string"
+        },
+        "pickup_available": {
+            "type": "boolean",
+            "required": true,
+            "default": true
+        },
+        "itinerary": {
+            "type": "json"
+        },
+        "inclusions": {
+            "type": "blocks",
+            "required": true
+        },
+        "exclusions": {
+            "type": "blocks",
+            "required": true
+        },
+        "images": {
+            "type": "media",
+            "multiple": true
+        },
+        "energy_level": {
+            "type": "enumeration",
+            "enum": ["Light", "Medium", "Active"],
+            "required": true,
+            "default": "Light"
+        },
+        "trip_mood": {
+            "type": "json",
+            "required": true,
+            "default": ["Relaxing", "Adventurous"]
+        },
+        "tags": {
+            "type": "json",
+            "private": true
+        },
+        "schedule_type": {
+            "type": "enumeration",
+            "enum": ["Flexible", "Fixed-time", "On-demand"],
+            "required": true,
+            "default": "Flexible",
+            "private": true
+        },
+        "suitable_for": {
+            "type": "json",
+            "default": ["Backpackers/solo travelers"],
+            "private": true
+        },
+        "booking_lead_time_value": {
+            "type": "integer",
+            "default": 1,
+            "private": true
+        },
+        "booking_lead_time_unit": {
+            "type": "enumeration",
+            "enum": ["Hours", "Days"],
+            "default": "Days",
+            "private": true
+        },
+        "vendor_name": {
+            "type": "string",
+            "default": "Vendor",
+            "private": true
+        },
+        "vendor_contact": {
+            "type": "string",
+            "default": "081110105000",
+            "private": true
+        },
+        "internal_score": {
+            "type": "decimal",
+            "private": true
+        },
+        "dolan_commission": {
+            "type": "biginteger",
+            "private": true
+        },
+        "placement": {
+            "type": "json",
+            "default": ["Early trip", "Mid trip"],
+            "private": true
+        },
+        "time_block": {
+            "type": "enumeration",
+            "enum": ["Morning", "Afternoon", "Evening", "Full day", "Overnight"],
+            "private": true
+        },
+        "avoid_if": {
+            "type": "json",
+            "default": ["rainy season", "with toddlers"],
+            "private": true
+        },
+        "vendor_payout": {
+            "type": "biginteger",
+            "private": true
+        },
+        "addons": {
+            "type": "component",
+            "repeatable": true,
+            "component": "product.addon",
+            "required": false
+        },
+        "best_paired_with": {
+            "type": "component",
+            "repeatable": true,
+            "component": "product.best-paired",
+            "required": false
+        },
+        "cancellation_policy_type": {
+            "type": "enumeration",
+            "enum": ["Flexible", "Non-Refundable", "Moderate", "Strict"],
+            "required": true,
+            "default": "Flexible"
+        },
+        "cancellation_policy": {
+            "type": "blocks",
+            "required": true,
+            "default": [
+                {
+                    "type": "paragraph",
+                    "children": [
+                        {
+                            "text": "- Can be canceled up to 24 hours before the scheduled departure.\n- If canceled less than 24 hours before, no refund is given.\n- Any changes made less than 24 hours before, including departure date or accommodations, will not be approved."
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

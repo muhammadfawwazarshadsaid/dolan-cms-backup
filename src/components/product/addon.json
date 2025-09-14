@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_experience_addons",
+  "info": {
+    "displayName": "Addon",
+    "description": "Optional upgrade or additional service for an experience"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "price": {
+      "type": "biginteger",
+      "default": 123,
+      "required": true
+    },
+    "applies_to": {
+      "type": "enumeration",
+      "enum": ["Per Person", "Per Group"],
+      "required": true,
+      "default": "Per Person"
+    },
+    "max_group_size": {
+      "type": "integer",
+      "default": 5
+    },
+    "available": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

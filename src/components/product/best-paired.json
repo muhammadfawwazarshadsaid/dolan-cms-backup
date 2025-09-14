@@ -1,0 +1,21 @@
+{
+  "collectionName": "best_paired",
+  "info": {
+    "displayName": "Best Paired With",
+    "description": "Optional experiences that pair well with this one, for AI learning"
+  },
+  "options": {},
+  "attributes": {
+    "experience": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::experience.experience",
+      "required": true
+    },
+    "note": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    }
+  }
+}
