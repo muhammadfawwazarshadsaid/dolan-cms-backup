@@ -112,9 +112,26 @@
       "required": true,
       "default": "Year-round"
     },
+    "has_tiered_pricing": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
     "price_per_person": {
       "type": "biginteger",
+      "required": false
+    },
+    "price_currency": {
+      "type": "enumeration",
+      "enum": ["IDR", "USD", "EUR"],
+      "default": "IDR",
       "required": true
+    },
+    "pricing_tiers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.pricing-tier",
+      "required": false
     },
     "meeting_point": {
       "type": "string"
@@ -125,7 +142,10 @@
       "default": true
     },
     "itinerary": {
-      "type": "json"
+      "type": "component",
+      "repeatable": true,
+      "component": "product.itinerary-day",
+      "required": false
     },
     "inclusions": {
       "type": "blocks",
@@ -192,7 +212,9 @@
       "private": true
     },
     "dolan_commission": {
-      "type": "biginteger",
+      "type": "component",
+      "component": "product.commission",
+      "required": false,
       "private": true
     },
     "placement": {
@@ -212,6 +234,12 @@
     },
     "vendor_payout": {
       "type": "biginteger",
+      "private": true
+    },
+    "vendor_payout_currency": {
+      "type": "enumeration",
+      "enum": ["IDR", "USD", "EUR"],
+      "default": "IDR",
       "private": true
     },
     "addons": {

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_product_pricing_tiers",
+  "info": {
+    "displayName": "Pricing Tier",
+    "icon": "money"
+  },
+  "options": {},
+  "attributes": {
+    "min_group_size": {
+      "type": "integer",
+      "required": true
+    },
+    "max_group_size": {
+      "type": "integer",
+      "required": true
+    },
+    "price": {
+      "type": "biginteger",
+      "required": true
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": ["IDR", "USD", "EUR"],
+      "default": "IDR",
+      "required": true
+    }
+  }
+}
