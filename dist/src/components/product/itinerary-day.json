@@ -1,0 +1,24 @@
+{
+    "collectionName": "components_product_itinerary_days",
+    "info": {
+        "displayName": "Itinerary Day",
+        "description": "Day-by-day itinerary with time, title, and description"
+    },
+    "options": {},
+    "attributes": {
+        "day": {
+            "type": "integer",
+            "required": true
+        },
+        "time": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text"
+        }
+    }
+}

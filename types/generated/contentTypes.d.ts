@@ -427,7 +427,8 @@ export interface ApiExperienceExperience extends Struct.CollectionTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<['Every day']>;
     description: Schema.Attribute.Blocks & Schema.Attribute.Required;
-    dolan_commission: Schema.Attribute.BigInteger & Schema.Attribute.Private;
+    dolan_commission: Schema.Attribute.Component<'product.commission', false> &
+      Schema.Attribute.Private;
     duration_unit: Schema.Attribute.Enumeration<['Hours', 'Days']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Hours'>;
@@ -443,10 +444,13 @@ export interface ApiExperienceExperience extends Struct.CollectionTypeSchema {
     group_size: Schema.Attribute.Integer &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<1>;
+    has_tiered_pricing: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<false>;
     images: Schema.Attribute.Media<undefined, true>;
     inclusions: Schema.Attribute.Blocks & Schema.Attribute.Required;
     internal_score: Schema.Attribute.Decimal & Schema.Attribute.Private;
-    itinerary: Schema.Attribute.JSON;
+    itinerary: Schema.Attribute.Component<'product.itinerary-day', true>;
     languages_available: Schema.Attribute.JSON &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<['English']>;
@@ -467,7 +471,11 @@ export interface ApiExperienceExperience extends Struct.CollectionTypeSchema {
     placement: Schema.Attribute.JSON &
       Schema.Attribute.Private &
       Schema.Attribute.DefaultTo<['Early trip', 'Mid trip']>;
-    price_per_person: Schema.Attribute.BigInteger & Schema.Attribute.Required;
+    price_currency: Schema.Attribute.Enumeration<['IDR', 'USD', 'EUR']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'IDR'>;
+    price_per_person: Schema.Attribute.BigInteger;
+    pricing_tiers: Schema.Attribute.Component<'product.pricing-tier', true>;
     primary_category: Schema.Attribute.Enumeration<
       [
         'Culture',
@@ -528,6 +536,11 @@ export interface ApiExperienceExperience extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private &
       Schema.Attribute.DefaultTo<'Vendor'>;
     vendor_payout: Schema.Attribute.BigInteger & Schema.Attribute.Private;
+    vendor_payout_currency: Schema.Attribute.Enumeration<
+      ['IDR', 'USD', 'EUR']
+    > &
+      Schema.Attribute.Private &
+      Schema.Attribute.DefaultTo<'IDR'>;
   };
 }
 

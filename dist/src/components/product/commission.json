@@ -1,0 +1,25 @@
+{
+    "collectionName": "components_product_commissions",
+    "info": {
+        "displayName": "Commission",
+        "description": "Dolan commission details, either percentage or fixed amount"
+    },
+    "options": {},
+    "attributes": {
+        "type": {
+            "type": "enumeration",
+            "enum": ["percentage", "fixed"],
+            "required": true
+        },
+        "value": {
+            "type": "decimal",
+            "required": true
+        },
+        "currency": {
+            "type": "enumeration",
+            "enum": ["IDR", "USD", "EUR"],
+            "default": "IDR",
+            "required": false
+        }
+    }
+}

@@ -1,0 +1,23 @@
+[0;1;32m●[0m nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+     Active: [0;1;32mactive (running)[0m since Sun 2025-09-14 05:01:57 UTC; 1 month 20 days ago
+       Docs: man:nginx(8)
+    Process: 4108872 ExecReload=/usr/sbin/nginx -g daemon on; master_process on; -s reload (code=exited, status=0/SUCCESS)
+   Main PID: 2782152 (nginx)
+      Tasks: 3 (limit: 4646)
+     Memory: 87.3M
+        CPU: 3min 4.926s
+     CGroup: /system.slice/nginx.service
+             ├─2782152 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             └─4108874 "nginx: worker process" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, no OCSP responder URL in the certificate "/etc/nginx/ssl-certificates/api.dev.findolan.id.crt"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, no OCSP responder URL in the certificate "/etc/nginx/ssl-certificates/api.findolan.id.crt"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, no OCSP responder URL in the certificate "/etc/letsencrypt/live/cms.dolan.id/fullchain.pem"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, no OCSP responder URL in the certificate "/etc/nginx/ssl-certificates/cp.findolan.id.crt"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, no OCSP responder URL in the certificate "/etc/letsencrypt/live/cms.dolan.id/fullchain.pem"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, issuer certificate not found for certificate "/etc/nginx/ssl-certificates/dolan.id.crt"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] "ssl_stapling" ignored, issuer certificate not found for certificate "/etc/nginx/ssl-certificates/dolan.id.crt"
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] conflicting server name "cms.dolan.id" on 0.0.0.0:80, ignored
+Nov 04 06:21:55 srv505391 nginx[4108872]: nginx: [warn] conflicting server name "cms.dolan.id" on 0.0.0.0:443, ignored
+Nov 04 06:21:55 srv505391 systemd[1]: Reloaded A high performance web server and a reverse proxy server.

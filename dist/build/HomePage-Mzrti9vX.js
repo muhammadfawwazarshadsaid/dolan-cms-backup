@@ -1,0 +1,1 @@
+import{j as o}from"./strapi-DpaCQl9n.js";import{HomePageCE as t}from"./HomePage-DZqKsSlq.js";import{u as i}from"./useLicenseLimitNotification-W_NS1M5P.js";import"./WidgetHelpers-cXqme8wT.js";import"./index-Bv1IcdYc.js";import"./isNil-CNHhnkEt.js";const n=()=>(i(),o.jsx(t,{}));export{n as HomePageEE};
