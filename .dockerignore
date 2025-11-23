@@ -1,0 +1,10 @@
+node_modules
+dist
+public/uploads
+dump.sql
+*.dump
+Dockerfile
+docker-compose.yml
+.env
+.git
+.gitignore

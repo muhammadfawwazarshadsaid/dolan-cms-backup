@@ -1,0 +1,48 @@
+version: "3"
+services:
+  strapi:
+    container_name: strapi_app
+    build: .
+    image: strapi:custom
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_HOST: strapi_db # Harus match dengan nama service di bawah
+      DATABASE_PORT: 5432
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./config:/opt/app/config
+      - ./src:/opt/app/src
+      - ./public/uploads:/opt/app/public/uploads
+      - ./.env:/opt/app/.env
+      # Jangan me-mount node_modules dari host agar tidak konflik OS
+    depends_on:
+      - strapi_db
+    networks:
+      - strapi_net
+
+  strapi_db:
+    container_name: strapi_db
+    image: postgres:14-alpine # Versi 14 sesuai dump kamu
+    restart: always
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_DB: ${DATABASE_NAME}
+    volumes:
+      - strapi_data:/var/lib/postgresql/data
+      - ./strapi_backup.dump:/strapi_backup.dump
+      - ./init-dump.sh:/docker-entrypoint-initdb.d/init-dump.sh
+    ports:
+      - "5432:5432"
+    networks:
+      - strapi_net
+
+volumes:
+  strapi_data:
+
+networks:
+  strapi_net:
+    driver: bridge
